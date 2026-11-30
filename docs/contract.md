@@ -7,9 +7,6 @@
 Alla jobbar i sin branch och endast Ibrahim ska merge alla brancher till main.
 
 # Arbetsfördelning
-- Linus: Github repo struktur
-- Simon: Tillgångsförtäckning
-- Ibrahim: Baslinje.
 
 - Vi hjälper varandra om vi sitter fast, och har ett öppet mindset.
 
