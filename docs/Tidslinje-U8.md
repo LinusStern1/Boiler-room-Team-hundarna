@@ -3,7 +3,7 @@
 
 | Tidpunkt (UTC) | Flöde | Vad som avviker | Paketnummer | Säkerhet | Bedömning |
 |---|---|---|---|---|---|
-| 11:14:08.691 | .102 - .118 (många portar) | Massiv portskanning, SYN→SYN-ACK→RST | 89 | Hög | Angrepp (T1046) |
+| 11:14:08.691 | .102 - .118 (många portar) | Massiv portskanning, SYN, SYN-ACK, RST | 89 | Hög | Angrepp (T1046) |
 | 11:14:23.974 | .102 - .118:22 | 15 identiska, snabbt avvisade SSH-sessioner | 537 | Hög | Angrepp (T1110) |
 | 11:14:31.811 | .102 - .118:22 | Lång session (16,4s, 5 382 byte) efter 15 misslyckanden | 689 | Hög | Angrepp (T1078) |
 | 11:14:37.283 | .118 - .106:22 | Ny utgående SSH-session från redan komprometterad värd | 700 | Hög | Angrepp (T1021) |
