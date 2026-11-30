@@ -1,5 +1,7 @@
 # Adressplan för 10.40.0.0/16
 
+[Beslutsunderlag](Beslutsunderlag.md#ADR-001-Zon-topologi-Linjär-topologi)
+
 ## Förutsättningar
 - Uppdragsgivarens adressutrymme: 10.40.0.0/16 (RFC 1918)
 - Planen omfattar endast IPv4. IPv6 är avstängt på labbservrarna.
