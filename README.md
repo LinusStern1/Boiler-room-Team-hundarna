@@ -14,6 +14,8 @@
 │   │   ├── zonvakt.fc
 │   │   ├── zonvakt.if
 │   │   └── zonvakt.te
+│   ├── vecka-8-simon/
+│   │   └── U8-X.md
 │   ├── Adressplan.md
 │   ├── AI-Användning.md
 │   ├── baslinje.md
@@ -23,6 +25,7 @@
 │   ├── hardning_selinux.md
 │   ├── loggstrategi.md
 │   ├── Testing.md
+│   ├── Tidslinje-U8.md
 │   ├── Tillgångsförtäkning.md
 │   ├── Triage-Playbook.md
 │   ├── Triage.md
