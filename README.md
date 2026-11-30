@@ -19,6 +19,7 @@
 │   ├── Adressplan.md
 │   ├── AI-Användning.md
 │   ├── baslinje.md
+│   ├── Beslutsunderlag.md
 │   ├── ChecklistaZeroTrust.md
 │   ├── contract.md
 │   ├── Detektioner.md
@@ -41,7 +42,8 @@
 │   ├── txtDecoder.sh
 │   └── verifiera-hardning.sh
 ├── baslinje.pcap
-└── README.md
+├── README.md
+└── U8Main_Simon.pcap
 ```
 <!-- TREE:END -->
 ## Medlemmar
