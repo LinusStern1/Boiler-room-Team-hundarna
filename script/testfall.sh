@@ -3,6 +3,7 @@
 # Kör de rader i testfall.csv där kalla = den här servern.
 fil="${1:-testfall.csv}"
 me=$(hostname -s)
+echo "D6 testfall kommer som Tyst eftersom Skriptets generiska TCP-test ger falskt FAIL för UDP-flöden, känd begränsning."
 echo "id,forvantat,faktiskt,resultat"
 tr -d '\r' < "$fil" | tail -n +2 | while IFS=, read -r id kalla dest port proto riktn forv _; do
   [ "$kalla" = "$me" ] || continue

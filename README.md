@@ -17,15 +17,19 @@
 │   ├── vecka-8-ibrahim/
 │   │   ├── korrelationstabellen.md
 │   │   └── U8.1-scenario.pcap
+│   ├── vecka-8-simon/
+│   │   └── U8-X.md
 │   ├── Adressplan.md
 │   ├── AI-Användning.md
 │   ├── baslinje.md
+│   ├── Beslutsunderlag.md
 │   ├── ChecklistaZeroTrust.md
 │   ├── contract.md
 │   ├── Detektioner.md
 │   ├── hardning_selinux.md
 │   ├── loggstrategi.md
 │   ├── Testing.md
+│   ├── Tidslinje-U8.md
 │   ├── Tillgångsförtäkning.md
 │   ├── Triage-Playbook.md
 │   ├── Triage.md
@@ -41,7 +45,8 @@
 │   ├── txtDecoder.sh
 │   └── verifiera-hardning.sh
 ├── baslinje.pcap
-└── README.md
+├── README.md
+└── U8Main_Simon.pcap
 ```
 <!-- TREE:END -->
 ## Medlemmar
