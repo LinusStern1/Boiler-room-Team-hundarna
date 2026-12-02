@@ -6,6 +6,7 @@ start=$SECONDS
 
 YELLOW='\033[1;33m'
 GREEN='\033[0;32m'
+BLUE='\033[0;34m'
 RESET='\033[0m'
 
 # kolla om användaren har testfall.sh
@@ -13,6 +14,10 @@ if [[ ! -x ./testfall.sh ]]; then
   echo "testfall.sh saknas eller är inte körbar. Avbryter."
   exit 1
 fi
+
+link() {
+  printf '\033]8;;%s\033\\%b%s%b\033]8;;\033\\\n' "$1" "$BLUE" "$2" "$RESET"
+}
 
 rubrik() {
   local elapsed=$(( SECONDS - start ))
@@ -34,6 +39,7 @@ vanta() { read -rp "Tryck Enter för att gå vidare..." _; }
 # --- Steg 1: Översikt ---
 rubrik "1. Översikt"
 text "Visa repo-strukturen kort. Säg var kunden hittar vad."
+link "https://github.com/LinusStern1/Boiler-room-Team-hundarna/tree/main" "Boiler-room-Team-hundarna"
 vanta
 
 # --- Steg 2: Segmentering - stoppas ---
@@ -55,7 +61,7 @@ rubrik "3 Loggkedjan levererar"
 IDENT="demo-$(date +%H%M%S)"
 text "Skickar en känd testhändelse till loggkedjan (identifierare: $IDENT)..."
 run logger -p authpriv.notice -t demo "$IDENT"
-text ">>> BYT NU TILL: jump, och kör: loggsök $IDENT <<<"
+printf '%b>>> BYT NU TILL: jump, och kör: %bloggsök %s%b <<<%b\n' "$YELLOW" "$GREEN" "$IDENT" "$YELLOW" "$RESET"
 text "Det här bevisar att loggkedjan levererar över TLS."
 vanta
 
@@ -67,22 +73,26 @@ for u in demoaaa demobbb democcc demoddd demoeee demofff demoggg demohhh; do
 done
 text ">>> BYT NU TILL: Wazuh Discover/Alerting <<<"
 text "Det här är ett riktigt larm, inte bara en loggrad."
+link "https://wazuh.sec.chas-lab.dev/" "Wazuh Discover/Alerting"
 vanta
 
 # --- Steg 4: Triage ---
 rubrik "4. Triage"
 text ">>> BYT NU TILL: Triage-Playbook.md <<<"
 text "Gå igenom stegen ni faktiskt följde, från larm till åtgärd."
+link "https://github.com/LinusStern1/Boiler-room-Team-hundarna/blob/main/docs/Triage-Playbook.md" "Triage-Playbook.md"
 vanta
 
 # --- Steg 5: AI användning ---
 rubrik "5. AI användning"
 text "Visa hur AI användes, öppna AI-anvandning.md"
+link "https://github.com/LinusStern1/Boiler-room-Team-hundarna/blob/main/docs/AI-Anv%C3%A4ndning.md" "AI-Anvandning.md"
 vanta
 
 # --- Steg 6-7: Motivering och ärlighet ---
 rubrik "6. Varför ni valde som ni gjorde"
 text "Lyft ett beslut ur Beslutsunderlag.md och minst ett avfärdat alternativ."
+link "https://github.com/LinusStern1/Boiler-room-Team-hundarna/blob/main/docs/Testing.md" "Beslutsunderlag.md"
 vanta
 
 rubrik "7. Ärlighet om det som återstår"
