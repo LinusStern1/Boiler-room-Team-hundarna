@@ -55,6 +55,8 @@
 ### Korstest
 | Testare | Datum | Larm som användes | Där testaren stannade eller gissade | Ändring i playbooken |
 |---|---|---|---|---|
+| elev-18 | 2026-11-11 11:57 | T1110 | - | Inga ändringa i playboken |
+| elev-23 | 11/12/26 9:08    | T1110 | - | Inga ändringa i playboken |
 
 
 ---
