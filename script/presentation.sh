@@ -50,16 +50,16 @@ run ./testfall.sh
 vanta
 
 # --- Steg 3: Trigger ett tillåtet flöde, automatiskt ---
-rubrik "3a. Loggkedjan levererar (U9.2)"
+rubrik "3 Loggkedjan levererar"
 IDENT="demo-$(date +%H%M%S)"
 text "Skickar en känd testhändelse till loggkedjan (identifierare: $IDENT)..."
 run logger -p authpriv.notice -t demo "$IDENT"
 text ">>> BYT NU TILL: jump, och kör: loggsök $IDENT <<<"
-text "Det här bevisar att loggkedjan levererar över TLS. Syns INTE i Wazuh Discover."
+text "Det här bevisar att loggkedjan levererar över TLS."
 vanta
 
-# --- Steg 3b: Trigger ett larm, automatiskt ---
-rubrik "3b. Larmet går (U9.3)"
+# --- Steg 3.5: Trigger ett larm, automatiskt ---
+rubrik "3.5 Larmet går"
 text "Genererar åtta misslyckade SSH-inloggningar lokalt (triggar er T1110-monitor)..."
 for u in demoaaa demobbb democcc demoddd demoeee demofff demoggg demohhh; do
   run ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=2 "$u@localhost" exit 2>/dev/null
@@ -74,12 +74,17 @@ text ">>> BYT NU TILL: Triage-Playbook.md <<<"
 text "Gå igenom stegen ni faktiskt följde, från larm till åtgärd."
 vanta
 
-# --- Steg 5-6: Motivering och ärlighet ---
-rubrik "5. Varför ni valde som ni gjorde"
+# --- Steg 5: AI användning ---
+rublik "5. AI användning"
+text "Visa hur AI användes, öppna AI-anvandning.md"
+vanta
+
+# --- Steg 6-7: Motivering och ärlighet ---
+rubrik "6. Varför ni valde som ni gjorde"
 text "Lyft ett beslut ur Beslutsunderlag.md och minst ett avfärdat alternativ."
 vanta
 
-rubrik "6. Ärlighet om det som återstår"
+rubrik "7. Ärlighet om det som återstår"
 text "Nämn kvarstående risker och nästa steg."
 vanta
 
