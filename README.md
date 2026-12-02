@@ -14,9 +14,6 @@
 │   │   ├── zonvakt.fc
 │   │   ├── zonvakt.if
 │   │   └── zonvakt.te
-│   ├── vecka-8-ibrahim/
-│   │   ├── korrelationstabellen.md
-│   │   └── U8.1-scenario.pcap
 │   ├── vecka-8-simon/
 │   │   └── U8-X.md
 │   ├── Adressplan.md
