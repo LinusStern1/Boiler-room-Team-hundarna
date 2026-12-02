@@ -17,8 +17,8 @@
 
 | ID | Tid (UTC) | Larm (rule.id, nivå) | Källa | Berörd server | Slutsats | Playbook |
 |---|---|---|---|---|---|---|
-| T1 | Nov 24, 2026 @ 10:00:00.000 - Nov 24, 2026 @ 10:30:00.000 | 5710 | from 172.20.1.2 | /elev-18/ | 16 ogiltiga inlogg försök mot elev-18 via SSH under kort period, (mindre en 30 secunder). Triggrar Alert skapad för brute force. | Försöket kommer ifrån jump (172.20.1.2) och är ett wazuh relaterat test. |
-| T2 | | | | | | |
+| T1 | Nov 24, 2026 @ 10:00:00.000 - Nov 24, 2026 @ 10:30:00.000 | rule.id 5710, nivå 1 | from 172.20.1.2 | /elev-18/ | 16 ogiltiga inlogg försök mot elev-18 via SSH under kort period, (mindre en 30 secunder). Triggrar Alert skapad för brute force. | Försöket kommer ifrån jump (172.20.1.2) och är ett wazuh relaterat test. |
+| T2 | Nov 25, 2026 @ 08:30:00.000 - Nov 25, 2026 @ 09:00:00.000 | rule.id 5710, nivå 1 | 172.20.1.2 | /var/log/remote/elev-{18, 23, 31, 41}/syslog.log | 47 ogiltiga inlogg försök till elev-{18, 23, 31, 41} | Försöket kommer ifrån jump (172.20.1.2) och är ett wazuh relaterat test. |
 
 ---
 
