@@ -75,7 +75,7 @@ text "Gå igenom stegen ni faktiskt följde, från larm till åtgärd."
 vanta
 
 # --- Steg 5: AI användning ---
-rublik "5. AI användning"
+rubrik "5. AI användning"
 text "Visa hur AI användes, öppna AI-anvandning.md"
 vanta
 
