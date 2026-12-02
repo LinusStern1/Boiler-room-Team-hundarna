@@ -8,6 +8,12 @@ YELLOW='\033[1;33m'
 GREEN='\033[0;32m'
 RESET='\033[0m'
 
+# kolla om användaren har testfall.sh
+if [[ ! -x ./testfall.sh ]]; then
+  echo "testfall.sh saknas eller är inte körbar. Avbryter."
+  exit 1
+fi
+
 rubrik() {
   local elapsed=$(( SECONDS - start ))
   printf '\n%b==================================================%b\n' "$YELLOW" "$RESET"

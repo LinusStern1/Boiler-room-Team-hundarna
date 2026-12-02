@@ -1,6 +1,12 @@
 #!/usr/bin/env bash
 
 # Kör de rader i testfall.csv där kalla = den här servern.
+# kolla om användren har testfall.csv
+if [[ ! -f ./testfall.csv ]]; then
+  echo "testfall.csv saknas. Avbryter."
+  exit 1
+fi
+
 fil="${1:-testfall.csv}"
 me=$(hostname -s)
 echo "D6 testfall kommer som Tyst eftersom Skriptets generiska TCP-test ger falskt FAIL för UDP-flöden, känd begränsning."
