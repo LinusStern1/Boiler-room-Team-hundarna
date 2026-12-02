@@ -46,6 +46,7 @@ vanta
 # --- steg 2.5: testfall.sh ---
 rubrik "2.5 testfall.sh"
 text "kör testfall.sh live och visa vad som stoppas och släpps fram."
+printf '%b$ %s%b\n' "$GREEN" 'timeout 3 bash -c "exec 3<>/dev/tcp/dest/port" 2>/dev/null' "$RESET"
 run ./testfall.sh
 vanta
 
