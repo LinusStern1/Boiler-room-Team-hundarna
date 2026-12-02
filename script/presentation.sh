@@ -1,0 +1,80 @@
+#!/usr/bin/env bash
+# demo.sh - körordning för leveransmötet, med automatiska triggers och färg
+
+set -uo pipefail
+start=$SECONDS
+
+YELLOW='\033[1;33m'
+GREEN='\033[0;32m'
+RESET='\033[0m'
+
+rubrik() {
+  local elapsed=$(( SECONDS - start ))
+  printf '\n%b==================================================%b\n' "$YELLOW" "$RESET"
+  printf '%b %s   (tid hittills: %dm%02ds)%b\n' "$YELLOW" "$1" $((elapsed/60)) $((elapsed%60)) "$RESET"
+  printf '%b==================================================%b\n' "$YELLOW" "$RESET"
+}
+
+text() { printf '%b%s%b\n' "$YELLOW" "$1" "$RESET"; }
+
+# Visar kommandot i grönt innan det körs, så det syns vad som faktiskt händer
+run() {
+  printf '%b$ %s%b\n' "$GREEN" "$*" "$RESET"
+  "$@"
+}
+
+vanta() { read -rp "Tryck Enter för att gå vidare..." _; }
+
+# --- Steg 1: Översikt ---
+rubrik "1. Översikt"
+text "Visa repo-strukturen kort. Säg var kunden hittar vad."
+vanta
+
+# --- Steg 2: Segmentering - stoppas ---
+rubrik "2. Segmentering - stoppas"
+text "Kör nft-listan live:"
+run sudo nft list ruleset
+text "Peka på regeln som stoppar - och på räknaren (packets/bytes) om ni lagt till 'counter'."
+vanta
+
+# --- steg 2.5: testfall.sh ---
+rubrik "2.5 testfall.sh"
+text "kör testfall.sh live och visa vad som stoppas och släpps fram."
+run ./testfall.sh
+vanta
+
+# --- Steg 3: Trigger ett tillåtet flöde, automatiskt ---
+rubrik "3a. Loggkedjan levererar (U9.2)"
+IDENT="demo-$(date +%H%M%S)"
+text "Skickar en känd testhändelse till loggkedjan (identifierare: $IDENT)..."
+run logger -p authpriv.notice -t demo "$IDENT"
+text ">>> BYT NU TILL: jump, och kör: loggsök $IDENT <<<"
+text "Det här bevisar att loggkedjan levererar över TLS. Syns INTE i Wazuh Discover."
+vanta
+
+# --- Steg 3b: Trigger ett larm, automatiskt ---
+rubrik "3b. Larmet går (U9.3)"
+text "Genererar åtta misslyckade SSH-inloggningar lokalt (triggar er T1110-monitor)..."
+for u in demoaaa demobbb democcc demoddd demoeee demofff demoggg demohhh; do
+  run ssh -o BatchMode=yes -o StrictHostKeyChecking=no -o ConnectTimeout=2 "$u@localhost" exit 2>/dev/null
+done
+text ">>> BYT NU TILL: Wazuh Discover/Alerting <<<"
+text "Det här är ett riktigt larm, inte bara en loggrad."
+vanta
+
+# --- Steg 4: Triage ---
+rubrik "4. Triage"
+text ">>> BYT NU TILL: Triage-Playbook.md <<<"
+text "Gå igenom stegen ni faktiskt följde, från larm till åtgärd."
+vanta
+
+# --- Steg 5-6: Motivering och ärlighet ---
+rubrik "5. Varför ni valde som ni gjorde"
+text "Lyft ett beslut ur Beslutsunderlag.md och minst ett avfärdat alternativ."
+vanta
+
+rubrik "6. Ärlighet om det som återstår"
+text "Nämn kvarstående risker och nästa steg."
+vanta
+
+printf '\n%bKlar - frågestund (7 min).%b\n' "$YELLOW" "$RESET"
