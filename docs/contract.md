@@ -7,6 +7,7 @@
 Alla jobbar i sin branch och endast Ibrahim ska merge alla brancher till main.
 
 # Arbetsfördelning
+
 - Vi hjälper varandra om vi sitter fast, och har ett öppet mindset.
 
 # Tid
