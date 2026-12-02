@@ -25,59 +25,34 @@ Vi har valt **A** då det var en förutsättning enlight instuderingsmaterial oc
 - Uppföljning: Konfigurationen ska fungera enligt [`testfall.sh`](../script/testfall.sh)
 
 
-# ADR-002: <kort titel på beslutet>
+# ADR-002: AI-Användnings nivå
 
 **Status:** Beslutad  
-**Datum:** 2026-12-02  
-**Beslutsfattare:** <namn i teamet>
+**Datum:** 5-10-2026  
+**Beslutsfattare:** Ibrahim, Simon, Linus, Mohammed
 
 ## Kontext
-<Vilket problem? Vilka krav, klassningar och begränsningar gäller?
-Hänvisa till paragraf/avsnitt där det finns.>
+Användningen av AI är ett viktigt verktyg om vi vill komma ikap med modern teknik och därför kan vi inte helt avså från användningen av AI. Vad vi kan göra är försöka använda AI för att förbättra oss själva med regelverk och förståelse.
 
 ## Övervägda alternativ
-### A. <alternativ 1>
-+ <fördel>  
-− <nackdel>
+### A. Obegränsad användning.
+- **Fördel:** hastigheten fördublas och allt blir klart snabbt.
+- **Nakdel:** Ingen förstår varför något fungerar eller inte fungerar.
+- **Nakdel:** AI har begränsad användning om dagen eller ökade kostnader.
 
-### B. <alternativ 2>
-+ <fördel>  
-− <nackdel>
+### B. AI som assistent.
+- **Fördel:** Göra mallar och snabbt sammanfatta information.
+- **Nakdel:** Potentionallitet för missinformation genom "Hallucinations" eller dålig context.
 
-## Beslut
-Vi väljer <X> eftersom <det avgörande skälet>.  
-<Alternativ Y> valdes bort därför att <skäl>. Det hade varit rätt val om <förutsättning>.
-
-## Konsekvenser
-- Positivt: ...
-- Negativt: ...
-- Uppföljning: <hur vi kontrollerar att beslutet fungerar, t.ex. testfall, CTF-flagga>
-
----
-# ADR-NNN: <kort titel på beslutet>
-
-**Status:** Beslutad  
-**Datum:** 2026-12-02  
-**Beslutsfattare:** <namn i teamet>
-
-## Kontext
-<Vilket problem? Vilka krav, klassningar och begränsningar gäller?
-Hänvisa till paragraf/avsnitt där det finns.>
-
-## Övervägda alternativ
-### A. <alternativ 1>
-+ <fördel>  
-− <nackdel>
-
-### B. <alternativ 2>
-+ <fördel>  
-− <nackdel>
+### C. Avstå från AI användning.
+- **Fördel:** Data, Templates och all information går igenom oss.
+- **Nakdel:** Vi kommer att förlora hastighet och tempot beror helt på teamets egna förståelse.
 
 ## Beslut
-Vi väljer <X> eftersom <det avgörande skälet>.  
-<Alternativ Y> valdes bort därför att <skäl>. Det hade varit rätt val om <förutsättning>.
+Vi har valt beslutet **B**, för att om vi inte använder AI alls kommer vi falla bakom, däremot om vi använder den till allt kommer vi inte förstå problemen som uppstår och kan därför inte lösa dem.
+**Alternativ: C och A** valdes därför bort eftersom AI varken kan göra allt åt oss eller helt avstås på grund av dess potentiella positiva aspekter som hastighet.
 
 ## Konsekvenser
-- Positivt: ...
-- Negativt: ...
-- Uppföljning: <hur vi kontrollerar att beslutet fungerar, t.ex. testfall, CTF-flagga>
+- Positivt: Ökad arbets hastighet.
+- Negativt: Det är upp till varje person att vara ärlig om sin AI användning.
+- Uppföljning: [Genom dokumentation](AI-Användning.md)
