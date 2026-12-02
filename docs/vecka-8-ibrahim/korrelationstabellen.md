@@ -1,3 +1,4 @@
+# Huvudfall
 Tidsreferens: UTC ur fångsten. Huvudfall: elev-18.
 
 
@@ -11,6 +12,7 @@ Tidsreferens: UTC ur fångsten. Huvudfall: elev-18.
 
 
 
+# Andrafall
 Tidsreferens: UTC ur fångsten. andrafall: elev-23.
 
 
@@ -23,6 +25,7 @@ Tidsreferens: UTC ur fångsten. andrafall: elev-23.
 | 5 DNS tunnel (T1048)            | 14 TXT-frågor 172.20.1.123 → 185.12.64.1, *.sync.telemetri-app.net | 556 - 588 | 2026-11-18 11:16:38.618 | Ingen logg relaterad till DNS hittades. Sökning (full_log:"telemetri-app", wazuh-archives-*, 30 dagar)   | Nej                   | Ja. DNS befrågningar loggas inte.                                                                                       |
 
 
+# Skillnad
 
 | Steg               | elev-18 (Huvudfall)                                                                      | elev-23                                                                                  | Skillnad                                                                                                    |
 |--------------------|------------------------------------------------------------------------------------------|------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------|
@@ -32,4 +35,18 @@ Tidsreferens: UTC ur fångsten. andrafall: elev-23.
 | 3 – Inloggning     | Paket 689, port 41554, 11:14:32.947, regel 5715                                          | Paket 535, port 42092, 11:16:30.712, regel 5715 nivå 3                                   | Samma regel och samma svaghet. Loggfördröjning efter SYN: 1,14 s resp. 1,20 s.                              |
 | 4 – SSH vidare     | Paket 700, .106:22, ingen logg från .106                                                 | Paket 544, .111:22, ingen logg från .111                                                 | Ingen skillnad i luckan, olika målvärdar.                                                                   |
 | 5 – DNS-tunnel     | 14 TXT-frågor, paket 710–742, blandat med 2 legitima uppslag (714, 728), ingen DNS-logg  | 14 TXT-frågor, paket 556–588, blandat med 2 legitima uppslag (572, 574), ingen DNS-logg  | Ingen skillnad.                                                                                             |
+
+
+
+# Luckor
+
+
+| Steg                    | Vad saknas?                                      | Vilken källa hade behövts?                                                              | Varför saknas den?                                                                                                                                                                                                                           |
+|-------------------------|--------------------------------------------------|-----------------------------------------------------------------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1 Portskanning          | Detektion/logg av de 220 SYN-paketen             | Brandväggs- och flödeslogg                                                              | Ingen sådan källa når Wazuh, och ingen regel för skanning finns                                                                                                                                                                              |
+| 2 Brute force (elev-18) | De 15 misslyckade inloggningarna                 | sshd/auth-logg med Failed password från .118, vidarebefordrad till Wazuh                | Finns inte i `scenario.log` eller i någon sökning på 172.20.1.102. Wazuh tar annars emot misslyckade inloggningar (`syslog.log`), så orsaken är sannolikt att försöken inte loggades eller vidarebefordrades under scenariot. Ej fastställt. |
+| 3 Lyckad inloggning     | Skillnad mellan angripare och legitim inloggning | Korrelationsregel: lyckad inloggning efter skanning/misslyckade försök från samma källa | Regel 5715 larmar på varje lyckad inloggning (nivå 3)                                                                                                                                                                                        |
+| 4 SSH vidare            | Inloggningen på målvärden (.106 / .111)          | sshd-logg från målvärden och brandväggslogg server->server                              | Ingen logg från målvärden finns i sökningarna. Orsaken ej fastställd.                                                                                                                                                                        |
+| 5 DNS-tunnel            | De 14 DNS-frågorna                               | DNS-frågelogg (resolver eller värd) och flödesdata                                      | Ingen DNS-frågelogg finns i sökningarna. Frågorna går direkt mot 185.12.64.1 utan intern resolver med loggning.                                                                                                                              |
+
 
