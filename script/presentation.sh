@@ -92,7 +92,7 @@ vanta
 # --- Steg 6-7: Motivering och ärlighet ---
 rubrik "6. Varför ni valde som ni gjorde"
 text "Lyft ett beslut ur Beslutsunderlag.md och minst ett avfärdat alternativ."
-link "https://github.com/LinusStern1/Boiler-room-Team-hundarna/blob/main/docs/Testing.md" "Beslutsunderlag.md"
+link "https://github.com/LinusStern1/Boiler-room-Team-hundarna/blob/main/docs/Beslutsunderlag.md" "Beslutsunderlag.md"
 vanta
 
 rubrik "7. Ärlighet om det som återstår"
