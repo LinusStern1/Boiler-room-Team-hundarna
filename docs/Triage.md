@@ -80,7 +80,6 @@ for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do ssh -o BatchMode=yes -o Stri
 ---
 
 ## T2 – Grupp testet
-> All information här är temporär tills testet har genomförts.
 - Test skriptet kör igenom alla servrars SSH och försöker med en brute force automatiskt. [Test Script](../script/t1110Tester.sh)
 
 | Fält | Värde |

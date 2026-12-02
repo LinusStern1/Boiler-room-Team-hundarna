@@ -25,6 +25,33 @@ Vi har valt **A** då det var en förutsättning enlight instuderingsmaterial oc
 - Uppföljning: Konfigurationen ska fungera enligt [`testfall.sh`](../script/testfall.sh)
 
 
+# ADR-002: <kort titel på beslutet>
+
+**Status:** Beslutad  
+**Datum:** 2026-12-02  
+**Beslutsfattare:** <namn i teamet>
+
+## Kontext
+<Vilket problem? Vilka krav, klassningar och begränsningar gäller?
+Hänvisa till paragraf/avsnitt där det finns.>
+
+## Övervägda alternativ
+### A. <alternativ 1>
++ <fördel>  
+− <nackdel>
+
+### B. <alternativ 2>
++ <fördel>  
+− <nackdel>
+
+## Beslut
+Vi väljer <X> eftersom <det avgörande skälet>.  
+<Alternativ Y> valdes bort därför att <skäl>. Det hade varit rätt val om <förutsättning>.
+
+## Konsekvenser
+- Positivt: ...
+- Negativt: ...
+- Uppföljning: <hur vi kontrollerar att beslutet fungerar, t.ex. testfall, CTF-flagga>
 
 ---
 # ADR-NNN: <kort titel på beslutet>
