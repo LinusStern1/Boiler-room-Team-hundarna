@@ -10,7 +10,7 @@ Detta kommandot testar tcp kontakten mellan servrar och om reglerna nekar åtkom
 
 ## Testfall.sh
 > Skriptet ska finnas i alla servrar och kan köras med kommandot. ´./testfall.sh´
-
+[testfall.sh](../script/testfall.sh)
 ```bash
 #!/usr/bin/env bash
 
@@ -23,7 +23,11 @@ fi
 
 fil="${1:-testfall.csv}"
 me=$(hostname -s)
-echo "D6 testfall kommer som Tyst eftersom Skriptets generiska TCP-test ger falskt FAIL för UDP-flöden, känd begränsning."
+
+logg="testfall_${me}_$(date +%Y-%m-%d_%H%M%S).log"
+exec > >(tee "$logg") 2>&1
+
+echo "D6 testfall kommer som Tyst eftersom Skriptets generiska TCP-test ger falskt FAIL för UDP-flöden, känd begränsning: \"operation not permitted\"."
 echo "id,forvantat,faktiskt,resultat"
 tr -d '\r' < "$fil" | tail -n +2 | while IFS=, read -r id kalla dest port proto riktn forv _; do
   [ "$kalla" = "$me" ] || continue
@@ -37,6 +41,8 @@ tr -d '\r' < "$fil" | tail -n +2 | while IFS=, read -r id kalla dest port proto 
   [ "$utfall" = "$forv" ] && res=PASS || res=FAIL
   echo "$id,$forv,$utfall,$res"
 done
+
+echo "Resultat sparat i: $logg"
 ```
 
 **Resultatet i Client servern ska bli:**
@@ -52,4 +58,5 @@ Detta test skapar en mängd SSH försök mot en server, till exempel @elev-23. D
 ```bash
 for i in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16; do ssh -o BatchMode=yes -o StrictHostKeyChecking=accept-new ogiltig$i@elev-XX; done
 ```
-
+![alt text](Bilagor/TestForWazuh.png)
+- detta är resultatet när man testar mot en användare med ogiltig användarnamn. Resultatet kommer synas i Wazuh och följden är i [Triage Playbook](Triage-Playbook.md).
