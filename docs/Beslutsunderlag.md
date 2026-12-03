@@ -87,3 +87,29 @@ Vi beslutade alternativ A för att det är lättare tillåta kända servrar än 
 
 - Negativt: Loggregeln har `limit rate`, alla trafik som blir blockerad loggas inte.
 - Negativt: Internet blockeras och blir svårt att installera paketer.
+
+
+# ADR-004: Loggning över TLS
+
+**Status:** Beslutad
+**Datum:** 5-11-2026
+**Beslutsfattare:** Ibrahim, Simon, Linus, Mohammed
+
+## Kontext
+Server skickar sin logg till loggserver in klartext. I en middle man attack kan angripare läsa loggfilen. Det strider också mot MCFFS 2026:11, 4 kap regelverket. Loggar kräver kryptering vid överföring. Vi vill inte lita på ett nät bara för att det är internt (Zero Trust).
+
+
+## Övervägda alternativ
+
+### A. Skicka logg i clear text över port 514
+D5 finns redan nftables och ska ersättas av D8. Därför att detta strider mot regelverket i MCFFS och loggningen kan avläsas.
+
+### B. Ändra till TLS
+Ersätta D5 till D8 och kryptera överingen av loggfilen som rsyslog skickar med CA-certifikat. Certifikatet är till att rsyslog jämför med loggservern och om det stämmer då vet den att loggserver är en legitim server.
+
+## Beslut
+Vi valde B, rsyslog skickar loggen över TLS på port 6514. D8 ersätts D5 och D5 är borttagen ur flödestabellen.
+
+## Konsekvenser
+- Positivt: Överingen av loggfilen är krypterad och man in the middle kan inte läsa filen.
+- Negativt: Mer arbetes behöves för att TLS skulle fungrar, räckte inte med endast ändra nftables men behövds installera och konfigurera rsyslog-gnutls och CA-certifikat.
