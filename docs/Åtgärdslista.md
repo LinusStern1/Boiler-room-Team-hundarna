@@ -6,12 +6,12 @@ Sammanställning av feedback från tre granskare. Åtgärderna ska vara klara i 
 
 **Feedback:** Beslutsunderlaget innehåller bara två beslut, och inget av dem gäller valen som faktiskt skyddar miljön. Topologin motiveras bara med att den är "en förutsättning".
 
-- [ ] Lägg till ett beslut för varje viktigt säkerhetsval:
-  - [ ] Default deny åt båda hållen
-  - [ ] Loggning över TLS i stället för port 514
-  - [ ] Zonindelning som följer klassningen i `Zoner.md`
-  - [ ] Val av topologi, med en riktig motivering
-- [ ] Ange för varje beslut:
+- [X] Lägg till ett beslut för varje viktigt säkerhetsval:
+  - [X] Default deny åt båda hållen
+  - [X] Loggning över TLS i stället för port 514
+  - [X] Zonindelning som följer klassningen i `Zoner.md`
+  - [X] Val av topologi, med en riktig motivering
+- [X] Ange för varje beslut:
   - vilken tillgång eller vilket krav beslutet skyddar
   - minst ett bortvalt alternativ
   - varför alternativet valdes bort, kopplat till kraven (till exempel TLS → MCFFS 4 kap. 25 §)
