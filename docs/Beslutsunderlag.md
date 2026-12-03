@@ -5,23 +5,30 @@
 **Beslutsfattare:** Ibrahim, Simon, Linus, Mohammed
 
 ## Kontext
-I början av grupparbetet fick vi klura och pratade mycket om Topologi inom system och nätverk, Vilket är säkrast och hur ska vi hantera information. Mycket av detta i efterhand har redan bestämts åt oss men är värt att ta fram.
+I början av grupparbetet fick vi klura och pratade mycket om topologi inom system och nätverk, vilket är säkrast och hur vi ska hantera information. Mycket av detta har i efterhand redan styrts av uppgiften, men är värt att motivera.
 
 ## Övervägda alternativ
-### A. virtuel stjärn topologi
-- **Fördel:** Central log server och möjligheten att kommunisera med den är inte hindrad av andra servrar. 
-- **Nackdel:** att växa den virtuella stjärn topologin är svårt eftersom vi har tilldelat adresser manuellt.
 
-### B. virtuel linjär topologi.
-- **Fördel:** Att ha servrarna i en kedja ökar säkerheten då en som vill nå databasen måste ta sig igenom flera lager.
-- **Nakdel:** skulle en server i kedjan förlora sin åtkomst skulle alla servrar efter i kedjan bli påverkade.
+### A. Stjärntopologi 
+Fördel: Central logg-/kontrollserver kan nå alla servrar direkt, inte hindrad av andra servrar.
+Nackdel: Gör även databasen direkt nåbar från fler punkter, vilket ökar attackytan mot den känsligaste tillgången.
+
+### B. Linjär topologi
+Fördel: Att kedja servrarna ökar säkerheten eftersom den som vill nå databasen måste ta sig igenom flera lager.
+Nackdel: Förlorar en server i kedjan sin åtkomst påverkas alla servrar efter den i kedjan - även drift och loggning.
+
+### C. Hybrid: linjär för applikationsflödet, stjärnformad för drift/loggning
+Fördel: Databasen skyddas av flera lager (Internet -> Webb -> App -> Databas) samtidigt som jump, ctf och loggserver redan betrodda kontrollpunkter behåller enkel, direkt åtkomst för övervakning.
+Nackdel: Kräver att varje server konfigureras efter sin roll istället för en enhetlig modell för alla.
 
 ## Beslut
-Vi har valt **A** då det var en förutsättning enlight instuderingsmaterial och även det bästa valet i våra egna diskutioner.
+Vi har valt C. En ren stjärna (A) skulle göra databasen direkt nåbar från fler punkter, vilket bryter mot kravet på segmentering (MCFFS 2026:11, 4 kap. 11 §) och principen om minsta möjliga åtkomst (Zero Trust, NIST SP 800-207). En ren kedja (B) för allt skulle istället göra drift och loggning sårbar för ett enda avbrott i kedjan, utan att det ger databasen något extra skydd jämfört med hybriden.
+
+Alternativ A och B valdes därför bort som helhetslösningar, deras respektive fördelar användes istället var för sig där de faktiskt löser ett problem. Alternativ A fördel, direkt åtkomst för drift/loggning, alternativ B fördel, flera lager för vägen till databasen.
 
 ## Konsekvenser
-- Positivt: Enkelt att sätta upp och all information passar till studierna.
-- Negativt: Kräver mycket arbete av personen som blivit givet servern för att den ska vara konfigurerad rätt.
+Positivt: Databasen är skyddad av flera lager, drift och loggning förblir enkla att övervaka och felsöka.
+Negativt: Kräver mer arbete av den som konfigurerar en server, eftersom reglerna skiljer sig åt beroende på serverns roll.
 - Uppföljning: Konfigurationen ska fungera enligt [`testfall.sh`](../script/testfall.sh)
 
 
@@ -58,7 +65,56 @@ Vi har valt beslutet **B**, för att om vi inte använder AI alls kommer vi fall
 - Uppföljning: [Genom dokumentation](AI-Användning.md)
 
 
-# ADR-003: Nftables - Default deny
+# ADR-003: Zonindelning efter säkerhetsklass
+
+**Status:** Beslutad
+**Datum:** 15-10-2026
+**Beslutsfattare:** Ibrahim, Simon, Linus, Mohammed
+
+## Kontext
+Miljön innehåller system med mycket olika skyddsbehov. En kunddatabas med personuppgifter, en jump-server som kan administrera allt, en loggserver som ska ge pålitliga bevis, en publik webbserver och arbetsplatser. Vi behövde bestämma hur nätet delas upp och vilka flöden som tillåts mellan delarna. Kunden ska ta över lösningen, så driftpersonalen måste kunna se varför en regel finns innan de ändrar den.
+
+## Klassning
+| Zon                    | Klass | Vad skyddas                                            |
+|------------------------|-------|--------------------------------------------------------|
+| Kunddatabas            | Hög   | Personuppgifter (GDPR), konfidentialitet och riktighet |
+| Jump-server            | Hög   | Administrativ åtkomst till hela miljön                 |
+| Loggserver             | Hög   | Loggarnas konfidentialitet och integritet              |
+| Publik webbserver      | Medel | Tjänstens tillgänglighet och integritet                |
+| Arbetsplatser (Klient) | Låg   | Användarkonton och klienter                            |
+
+Loggservern klassades som Hög eftersom den som når loggarna kan radera spåren efter ett intrång. Arbetsplatserna klassades som Låg eftersom de varken lagrar känsliga data eller har administrativa rättigheter. Risken med klienter (till exempel phishing) hanteras genom att de inte når Hög-zoner direkt och att administration bara sker via jump-servern. Den fullständiga motiveringen per zon finns i `Zoner.md`.
+
+## Övervägda alternativ
+
+### A. Platt nätverk med värdbaserade brandväggsregler
+Fördel: Enkelt att sätta upp, ingen nätverkssegmentering att underhålla.
+Nackdel: En komprometterad klient eller webbserver har direkt nätverksväg till databasen och loggarna. Allt skydd hänger på att varje enskild värd är rätt konfigurerad.
+
+### B. Zoner efter funktion (webb, app, databas) utan klassning
+Fördel: Följer hur systemet är byggt och är lätt att rita.
+Nackdel: Zonerna säger inget om skyddsbehov. Det går inte att utläsa varför ett flöde är tillåtet, och jump-servern och loggservern får ingen tydlig plats.
+
+### C. Zoner efter skyddsklass (Låg/Medel/Hög)
+Fördel: Klassen styr reglerna. Ju högre klass, desto färre och mer kontrollerade vägar in, och ingen lägre zon når en högre direkt.
+Nackdel: Kräver att klassningen hålls uppdaterad när miljön ändras, och att flödestabellen följer med.
+
+## Beslut
+Vi har valt C. Ett platt nätverk (A) bryter mot kravet på segmentering (MCFFS 2026:11, 4 kap. 11 §) eftersom ett intrång i en Medel- eller Låg-zon direkt ger väg till Hög-zoner. Funktionsindelning utan klassning (B) ger segmentering men ingen grund för att motivera reglerna, vilket gör lösningen svår att ta över och ändra på ett säkert sätt.
+
+Följande principer följer av klassningen:
+- Ingen trafik från internet till Hög-zoner.
+- Medel- och Låg-zoner (webbserver, arbetsplatser) når inte Hög-zoner direkt, utom den enda port webbservern behöver mot databasen.
+- Administration sker bara från jump-servern.
+- Loggservern tar emot loggtrafik men initierar inga flöden mot andra zoner.
+
+## Konsekvenser
+Positivt: Varje regel går att härleda till en klass och en skyddad tillgång. Databasen och loggarna är inte nåbara från internet eller arbetsplatser.
+Negativt: Flödestabellen och `Zoner.md` måste hållas i synk, och en ändrad klass innebär att reglerna ses över.
+- Uppföljning: Flödena ska verifieras enligt [`testfall.sh`](../script/testfall.sh)
+
+
+# ADR-004: Nftables - Default deny
 
 **Status:** Beslutad
 **Datum:** 29-10-2026
@@ -89,7 +145,7 @@ Vi beslutade alternativ A för att det är lättare tillåta kända servrar än 
 - Negativt: Internet blockeras och blir svårt att installera paketer.
 
 
-# ADR-004: Loggning över TLS
+# ADR-005: Loggning över TLS
 
 **Status:** Beslutad
 **Datum:** 5-11-2026
