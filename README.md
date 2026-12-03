@@ -62,7 +62,7 @@ Mohammed elev-31
 Innehåll i [docs/Adressplan.md](docs/Adressplan.md):
 
 - [Förutsättningar](docs/Adressplan.md#förutsättningar)
-- [Tabell över adressplan](docs/Adressplan.md#tabell-över-adressplan)
+- [Tabell över adressplan](docs/Adressplan.md#Teoretisk-tabell-över-adressplan)
 - [Nät som ska nå varandra](docs/Adressplan.md#nät-som-ska-nå-varandra)
 - [Flödestabell](docs/Adressplan.md#flödestabell)
 - [Praktisk Tabell](docs/Adressplan.md#praktisk-tabell)

@@ -16,7 +16,8 @@ Ibrahim elev-23
 Mohammed elev-31 
 ```
 
-## Tabell över adressplan
+## Teoretisk Tabell över adressplan
+> Denna tabellen är teoretisk och är inte med i den Praktiska ramverket. Den är här för att visa utträckningar.
 
 | Prefix | Syfte | Adressintervall (första–sista) | Ansvarig tjänst | Reserverat utrymme | Kommentar / Uträkning |
 |---|---|---|---|---|---|
@@ -63,6 +64,8 @@ Mohammed elev-31
 
 # Praktisk Tabell
 
+- `server` = Alla servrar i denna context. (Client, Webb, APP och Databas)
+
 | ID | Flödesbeskrivning | Källzon (Source) | Målzon (Destination) | Protokoll | Port / Tjänst | Initiator / Riktning | Syfte & Kommentar |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | F1 | Internet > Ibrahim (Webb) | Internet (0.0.0.0/0) | Ibrahim Webb 10.40.3.65 | tcp | 443 / HTTPS | Internet > Webb (in) | Publik webbtjänst. Filtreras i moln och på värd |
@@ -73,7 +76,6 @@ Mohammed elev-31
 | D2 | CTF > SSH | 172.20.1.10 | server | tcp | 22 | CTF kontroller | För studie kontroll |
 | D3 | DNS | Server | Hetzners 185.12.64.1 och 185.12.64.2 | udp, tcp | 53 / DNS | Server > Resolver (ut) | Namnuppslag. Molnbrandväggen släpper alltid dessa, men värden måste släppa dem själv. |
 | D4 | Tidssynk | Server | Internet (0.0.0.0/0) | udp | 123 / NTP | Server > Internet (ut) | chrony. ligger i molnbrandäggen |
-| D5 | Logg | Server | Loggserver 172.20.1.58 | tcp | 514 / syslog | Server > Logg (ut) | Ersätts av D8 |
 | D6 | DHCP-förnyelse | Server | DHCP-server (172.31.1.1 på eth0, 172.20.0.1 på eth1, 10.40.3.1 på eth2) | udp | 68 > 67 / DHCP | Server > DHCP (ut) | Utan regeln tappar servern sina adresser när lånet (24 h) går ut. |
 | D7 | Paketuppdateringar | Server | Internet utom interna nät | tcp | 443 / HTTPS (ev. 80) | Server > Internet (ut) | dnf. Kräver utgående regel i molnet också för paketuppdateringar. |
 | D8 | Logg över TLS | Server | Loggserver 172.20.1.58 | tcp | 6514 / syslog-TLS | Server > Logg (ut) | Ersätter D5. Privat nät, filtreras bara på värd. |

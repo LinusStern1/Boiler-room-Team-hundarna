@@ -1,0 +1,12 @@
+D6 testfall kommer som Tyst eftersom Skriptets generiska TCP-test ger falskt FAIL för UDP-flöden, känd begränsning: "operation not permitted".
+id,forvantat,faktiskt,resultat
+F2-till,avvisad,avvisad,PASS
+F2-nek,tyst,tyst,PASS
+F3-nek,tyst,tyst,PASS
+D1-nek,tyst,tyst,PASS
+D2-nek,tyst,tyst,PASS
+D6-till,oppen,tyst,FAIL
+D6-nek,tyst,tyst,PASS
+D9-nek,tyst,tyst,PASS
+D10-nek,tyst,tyst,PASS
+Resultat sparat i: testfall_elev-18_2026-12-03_130949.log

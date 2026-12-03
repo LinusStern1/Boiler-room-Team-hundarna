@@ -22,17 +22,17 @@ Sammanställning av feedback från tre granskare. Åtgärderna ska vara klara i 
 
 **Feedback:** Flödestabellerna stämmer inte med varandra. D5 säger att port 514 ska vara öppen och D8 att den ska vara stängd, trots att D8 ska ersätta D5.
 
-- [ ] Ta bort D5 eller markera den som ersatt av D8
-- [ ] Gå igenom hela flödestabellen och kontrollera att äldre regler stämmer med den slutliga lösningen
-- [ ] Kontrollera att testfallen följer den uppdaterade flödestabellen
+- [x] Ta bort D5 eller markera den som ersatt av D8
+- [x] Gå igenom hela flödestabellen och kontrollera att äldre regler stämmer med den slutliga lösningen
+- [x] Kontrollera att testfallen följer den uppdaterade flödestabellen
 
 ## 3. Testprotokoll och verifieringsskript
 
 **Feedback:** Testskriptet fungerade bra under demon, men inga testresultat finns sparade i repot. Den som inte såg demon har inget bevis.
 
-- [ ] Kör verifieringsskriptet mot den slutliga konfigurationen
-- [ ] Spara utdata (PASS/FAIL per flöde) med datum i repot
-- [ ] Hänvisa till resultatfilen från testprotokollet
+- [x] Kör verifieringsskriptet mot den slutliga konfigurationen
+- [x] Spara utdata (PASS/FAIL per flöde) med datum i repot
+- [x] Hänvisa till resultatfilen från testprotokollet
 
 ## 4. Detektioner och playbooks: triageloggen
 

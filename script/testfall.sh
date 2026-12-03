@@ -9,7 +9,11 @@ fi
 
 fil="${1:-testfall.csv}"
 me=$(hostname -s)
-echo "D6 testfall kommer som Tyst eftersom Skriptets generiska TCP-test ger falskt FAIL för UDP-flöden, känd begränsning."
+
+logg="testfall_${me}_$(date +%Y-%m-%d_%H%M%S).log"
+exec > >(tee "$logg") 2>&1
+
+echo "D6 testfall kommer som Tyst eftersom Skriptets generiska TCP-test ger falskt FAIL för UDP-flöden, känd begränsning: \"operation not permitted\"."
 echo "id,forvantat,faktiskt,resultat"
 tr -d '\r' < "$fil" | tail -n +2 | while IFS=, read -r id kalla dest port proto riktn forv _; do
   [ "$kalla" = "$me" ] || continue
@@ -23,3 +27,5 @@ tr -d '\r' < "$fil" | tail -n +2 | while IFS=, read -r id kalla dest port proto 
   [ "$utfall" = "$forv" ] && res=PASS || res=FAIL
   echo "$id,$forv,$utfall,$res"
 done
+
+echo "Resultat sparat i: $logg"
