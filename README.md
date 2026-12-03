@@ -1,4 +1,15 @@
 # Boiler-room-Team-hundarna
+## läsanvisning
+För att sätta upp projektet i egen server kräver det en viss förståelse av data och segmentering struktur. För underhåll kräver det bara en förståelse av vekrtygen. Förutom skripten går vi inte igenom hur man använder program som Wazuh eller sätter upp en DHCP server.
+
+- [Tillgångar](docs/Tillgångsförtäkning.md) visar tillgångar till servrar som är uppsata av administatrion.
+- [docs/Adressplan.md](docs/Adressplan.md) inehåller all information om adresserna och data strukturen. Här i finns också regler till nftables med den [Praktisk Tabell](docs/Adressplan.md#praktisk-tabell).
+- [loggstrategi](docs/loggstrategi.md) här ser du hur du kan verifiera din log och hitta kommandon på hur man letar i sina loggar.
+- [Triage Playbook](docs/Triage-Playbook.md) är viktig för att veta hur du hanterar hot mot din server. Här kan du gå igenom och läsa för hur du ska hantera testfall och riktiga fall.
+- [Detektioner](docs/Detektioner.md) visar Wazuh filter och hur du kan sätta ihop din filtersystem.
+- [Testing.md](docs/Testing.md) går igenom hur du testar din server inom den diskuterade strukturen ur adressplanen och ger dig svar om adressplanen är rätt uppsat eller inte.
+- [Hardening](docs/hardning_selinux.md) visar härdning skript och verifikation system.
+- [ZeroTrust Checklista](docs/ChecklistaZeroTrust.md), Zero trust checklistan är viktig som uppföljare för att see att alla principer följs.
 
 ## Repostruktur
 
