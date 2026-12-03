@@ -71,3 +71,7 @@ Innehåll i [docs/Adressplan.md](docs/Adressplan.md):
 - Segmentera miljön enligt Zero Trust-principer.
 - Sätta upp central loggning med säkerhetsövervakning.
 - Dokumentera lösningen så att kundens egen driftpersonal kan ta över.
+
+# Åtgärdslista.md
+Efter presentationer fick vi sammanfatta all information till en lista som vi kan använda för att förbättra vår repo.
+- [Lista](docs/Åtgärdslista.md)
