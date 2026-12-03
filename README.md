@@ -6,10 +6,13 @@
 ```text
 ├── docs/
 │   ├── Bilagor/
+│   │   ├── testfall_sh.png
 │   │   ├── WazuhBas.png
 │   │   └── WazuhTriageT2.png
 │   ├── CSV/
 │   │   └── testfall.csv
+│   ├── Logs/
+│   │   └── testfall_elev-18_2026-12-03_130949.log
 │   ├── vecka-7-simon/
 │   │   ├── zonvakt.fc
 │   │   ├── zonvakt.if
