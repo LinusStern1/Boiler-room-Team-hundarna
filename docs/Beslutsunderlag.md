@@ -1,8 +1,8 @@
 # ADR-001: Zon topologi, Linjär topologi.
 
 **Status:** Beslutad  
-**Datum:** 5-10-2026
-**Beslutsfattare:** Ibrahim, Simon, Linus, Mohammed
+**Datum:** 5-10-2026  
+**Beslutsfattare:** Ibrahim, Simon, Linus, Mohammed  
 
 ## Kontext
 I början av grupparbetet fick vi klura och pratade mycket om topologi inom system och nätverk, vilket är säkrast och hur vi ska hantera information. Mycket av detta har i efterhand redan styrts av uppgiften, men är värt att motivera.
