@@ -38,7 +38,7 @@ Sammanställning av feedback från tre granskare. Åtgärderna ska vara klara i 
 
 **Feedback:** Triageloggen är inte helt ifylld och flera fält är tomma. Skälet till att larmen avfärdades går inte att kontrollera, fast er egen metod säger att det ska gå.
 
-- [ ] Fyll i alla fält i triageloggen
+- [X] Fyll i alla fält i triageloggen
 - [ ] Skriv för varje avfärdat larm ett skäl som går att kontrollera (till exempel källa = jump, tidpunkt, att det var ett planerat test och hur det verifierades)
 
 ## 5. Larmtäckning

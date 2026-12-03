@@ -3,15 +3,15 @@
 ## T1110 Brute Force
 | Fält | Värde |
 |---|---|
-| Detektion (monitor) | T1110 Brute Force elev-18 |
+| Detektion (monitor) | T1110 Brute Force elev-XX |
 | ATT&CK-teknik | T1110 |
 | Wazuh-regler (rule.id) | 5710 & 5712 |
-| Ägare | elev-18 |
-| Senast korstestad | elev-18 · 11/24/2026 |
+| Ägare | elev-XX |
+| Senast korstestad | elev-XX · 11/24/2026 |
 | Version | 1 |
 
 ### Syfte och när den används
-**Syfte:** Kollar efter angripare på elev-18 och används när det sker en trigger på 5710 eller 5712.
+**Syfte:** Kollar efter angripare på elev-XX och används när det sker en trigger på 5710 eller 5712.
 
 ### Fas 1. Förberedelse (ska vara sant *före* ett larm)
 - [ ] Monitorn är *Enabled* i Alerting.
@@ -22,7 +22,7 @@
 
 ### Fas 2. Detektion och analys
 1. Notera larmets tid (UTC), `rule.id`, `data.srcip` och `location`.
-2. Sök: `location: *elev-18* and rule.id: (5710 or 5712)`, tidsfönster senaste 15 minuterna.
+2. Sök: `location: *elev-XX* and rule.id: (5710 or 5712)`, tidsfönster senaste 15 minuterna.
 3. Sök utan värdfilter på källan: `data.srcip: <ip>`. Berörs fler servrar eller konton?
 4. Jämför källan med flödestabellen (D1/D2) och baslinjen (~50 försök/24h är normalt). 
    - Är den 172.20.1.2 (jump) eller 172.20.1.10 (ctf)? Då är det troligen förväntad aktivitet.
@@ -55,8 +55,8 @@
 ### Korstest
 | Testare | Datum | Larm som användes | Där testaren stannade eller gissade | Ändring i playbooken |
 |---|---|---|---|---|
-| elev-18 | 2026-11-11 11:57 | T1110 | - | Inga ändringa i playboken |
-| elev-23 | 11/12/26 9:08    | T1110 | - | Inga ändringa i playboken |
+| elev-18 | 2026-11-11 11:57 | T1110 | Fas 2,"Avfärda när" på grund av test. | Inga ändringa i playboken |
+| elev-23 | 11/12/26 9:08    | T1110 | Fas 2,"Avfärda när" på grund av test. | Inga ändringa i playboken |
 
 
 ---
@@ -66,3 +66,4 @@
 |---|---|---|
 |v1|11/20/2026|Initial|
 |v1.2|11/20/2026|Fas 2 uppdaterad|
+|V1.3|12/03/2026|Updaterade Triage för att stämma med alla i teamet|

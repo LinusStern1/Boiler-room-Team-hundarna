@@ -60,9 +60,10 @@ Bedömning i en till två meningar:
 - [x] Avfärda
 
 **Skäl för avfärdande (måste gå att kontrollera):**
-Ingen åtgärd krävs i detta fallet eftersom det var ett förväntat antal försök under en förväntad tid. 
+Ingen åtgärd krävs i detta fallet eftersom det var ett förväntat antal försök under en förväntad tid (10:00–10:30 UTC) från en förväntad server `Jump 172.20.1.2`. Detta var planerat av teamet i [Översikt](Triage.md#Översikt).
 
-**Så kontrollerar någon annan det** (sökning eller kommando och förväntat resultat):
+**Så kontrollerar någon annan det:** 
+- `data.srcip: 172.20.1.2` ger inloggsförsök med invalid user ogiltigX
 
 ### Förbättring av detektionen
 Tröskel, undantag eller fält som skulle minska bruset:
@@ -118,9 +119,9 @@ Bedömning i en till två meningar:
 - [x] Avfärda
 
 **Skäl för avfärdande (måste gå att kontrollera):**
-Ingen åtgärd krävs i detta fallet eftersom det var ett förväntat antal försök under en förväntad tid. 
+Ingen åtgärd krävs i detta fallet eftersom det var ett förväntat antal försök under en förväntad tid. (08:30-09:00 UTC) från en förväntad server `Jump 172.20.1.2`. Detta var planerat av teamet i [Översikt](Triage.md#Översikt).
 
-**Så kontrollerar någon annan det** (sökning eller kommando och förväntat resultat):
+**Så kontrollerar någon annan det:**
 `Invalid user giltigTestXX` där XX är nummer 0 - 12.
 
 ### Förbättring av detektionen
