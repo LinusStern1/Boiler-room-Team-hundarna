@@ -7,6 +7,7 @@
 ├── docs/
 │   ├── Bilagor/
 │   │   ├── testfall_sh.png
+│   │   ├── TestForWazuh.png
 │   │   ├── WazuhBas.png
 │   │   └── WazuhTriageT2.png
 │   ├── CSV/
