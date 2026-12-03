@@ -39,21 +39,21 @@ Sammanställning av feedback från tre granskare. Åtgärderna ska vara klara i 
 **Feedback:** Triageloggen är inte helt ifylld och flera fält är tomma. Skälet till att larmen avfärdades går inte att kontrollera, fast er egen metod säger att det ska gå.
 
 - [X] Fyll i alla fält i triageloggen
-- [ ] Skriv för varje avfärdat larm ett skäl som går att kontrollera (till exempel källa = jump, tidpunkt, att det var ett planerat test och hur det verifierades)
+- [x] Skriv för varje avfärdat larm ett skäl som går att kontrollera (till exempel källa = jump, tidpunkt, att det var ett planerat test och hur det verifierades)
 
 ## 5. Larmtäckning
 
 **Feedback:** Larmet för misslyckade SSH-inloggningar gäller bara elev-18, så de andra servrarna täcks inte.
 
-- [ ] Utöka larmet så att det gäller alla servrar
-- [ ] Om det inte hinns med: dokumentera det som en kvarstående risk med rekommenderat nästa steg
+- [x] Utöka larmet så att det gäller alla servrar
+- [x] Om det inte hinns med: dokumentera det som en kvarstående risk med rekommenderat nästa steg
 
 ## 6. Metodbilaga för AI-stöd
 
 **Feedback:** Reglerna för AI-användning är tydliga, men det finns bara ett exempel där AI hade fel och ni rättade det. Det är svårt att se hur ni kontrollerade svaren.
 
-- [ ] Lägg till fler exempel i AI-loggen
-- [ ] Beskriv för varje exempel vad AI föreslog, hur förslaget kontrollerades i labbmiljön och vad resultatet blev
+- [x] Lägg till fler exempel i AI-loggen
+- [x] Beskriv för varje exempel vad AI föreslog, hur förslaget kontrollerades i labbmiljön och vad resultatet blev
 
 ## 7. Innehållsförteckning och läsanvisning
 
