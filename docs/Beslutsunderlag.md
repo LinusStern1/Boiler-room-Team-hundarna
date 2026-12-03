@@ -56,3 +56,34 @@ Vi har valt beslutet **B**, för att om vi inte använder AI alls kommer vi fall
 - Positivt: Ökad arbets hastighet.
 - Negativt: Det är upp till varje person att vara ärlig om sin AI användning.
 - Uppföljning: [Genom dokumentation](AI-Användning.md)
+
+
+# ADR-003: Nftables - Default deny
+
+**Status:** Beslutad
+**Datum:** 29-10-2026
+**Beslutsfattare:** Ibrahim, Simon, Linus, Mohammed
+
+## Kontext
+Alla server i början hade ingen brandvägg och därför kunde all trafik gå igenom. Detta är inte önskevärt därför att angripare kan röra sig fritt i miljön. Vi vill skydda våra tillgångar och uppfylla Zero Trust principen, inte lita på bara för att den sitter på rätt nät. Brandvägg för varje server behöver installares och endast tillämpa giltig trafik.
+
+
+## Övervägda alternativ
+
+### A. Default deny
+Nftables har in och ut kedjor som bestämmer vilka trafik ska in och ut. Bara flöden i flödestabellen godkänds och resten blockeras.
+
+### B. Defualt allow
+All trafik får komma inte och blockeras endast kända dåliga adresser och portar
+
+## Beslut
+Vi beslutade alternativ A för att det är lättare tillåta kända servrar än försöka blockera hela världen.
+
+## Konsekvenser
+- Positivt: Mängden tillåtna kända trafik är liten och lättare att granska. Mängden som blockeras kan nå oändlig många.
+- Positivt: Okända hot stoppas innan vi känner till dem i förväg.
+- Positivt: Utgående default deny stoppar en redan komprometterad server ringer hem eller skickar ut data.
+- Positivt: Verje rad kan spåras och motiveras varför dem finns.
+
+- Negativt: Loggregeln har `limit rate`, alla trafik som blir blockerad loggas inte.
+- Negativt: Internet blockeras och blir svårt att installera paketer.
