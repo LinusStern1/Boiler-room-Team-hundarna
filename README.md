@@ -39,6 +39,9 @@
 │   ├── baslinje.pcap
 │   ├── U8.elev-18.pcap
 │   └── U8.elev-23.pcap
+├── Linus Elev-41/
+│   └── Vecka 8/
+│       └── Vecka 8.md
 ├── script/
 │   ├── check_server.sh
 │   ├── presentation.sh
@@ -46,6 +49,10 @@
 │   ├── testfall.sh
 │   ├── txtDecoder.sh
 │   └── verifiera-hardning.sh
+├── scripts/
+│   ├── ai-logg.md
+│   ├── testfall.csv
+│   └── testserver.sh
 └── README.md
 ```
 <!-- TREE:END -->
